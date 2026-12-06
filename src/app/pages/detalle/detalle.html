@@ -113,7 +113,13 @@
                   @if (authService.estaAutenticado()) {
                     <!-- Formulario para responder -->
                     <div class="collapse mt-3" [id]="'respuesta-' + comentario.id">
+                      <label
+                        class="form-label"
+                        [for]="'respuestaInput-' + comentario.id">
+                        Escribe tu respuesta
+                      </label>
                       <textarea class="form-control mb-4"
+                                [id]="'respuestaInput-' + comentario.id"
                                 [class.disabled]="!authService.estaAutenticado()"
                                 [disabled]="!authService.estaAutenticado()"
                                 placeholder="Escribe tu respuesta..."

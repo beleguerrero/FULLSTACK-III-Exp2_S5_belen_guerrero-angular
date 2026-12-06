@@ -13,7 +13,11 @@
         <div>
           <h5 class="modal-title" id="mdlNuevoForoLabel">
             <i class="bi bi-pencil-square text-primary"></i>
-            Publicar nuevo tema
+            @if (foroEditar) {
+              Editar tema
+            } @else {
+              Publicar nuevo tema
+            }
           </h5>
 
           <small class="text-secondary">
@@ -66,17 +70,14 @@
                     name="categoriaId"
                     [(ngModel)]="categoriaId"
                     required>
-
               <option [ngValue]="null" disabled>
                 Selecciona una categoría
               </option>
-
               @for (categoria of categorias; track categoria.id) {
                 <option [ngValue]="categoria.id">
                   {{ categoria.nombre }}
                 </option>
               }
-
             </select>
 
           </div>
@@ -119,7 +120,10 @@
 
             @if (guardando) {
               <span class="spinner-border spinner-border-sm me-1"></span>
-              Publicando...
+              Guardando...
+            } @else if (foroEditar) {
+              <i class="bi bi-save me-1"></i>
+              Guardar cambios
             } @else {
               <i class="bi bi-send me-1"></i>
               Publicar Tema

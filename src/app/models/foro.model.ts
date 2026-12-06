@@ -10,6 +10,7 @@ export interface ForoModel {
     usuario: string;
     estado: string;
     categoria: string;
+    categoriaId: number;
 }
 
 export interface EstadoForoModel {

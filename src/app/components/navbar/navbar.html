@@ -26,25 +26,60 @@
 
       <ul class="navbar-nav align-items-lg-center gap-lg-3">
 
-        <li class="nav-item">
-          <a
-            class="nav-link"
-            routerLink="/login"
-            routerLinkActive="active">
-            Iniciar sesión
-          </a>
+        @if (authService.estaAutenticado()) {
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false">
 
-        </li>
+              <i class="bi bi-person-circle fs-5"></i>
+
+              <span class="d-flex flex-column text-start">
+                <span>{{ authService.obtenerUsuario() }}</span>
+
+                @if (authService.esAdmin()) {
+                  <small class="text-muted">Administrador</small>
+                }
+              </span>
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <a
+                  class="dropdown-item text-danger"
+                  routerLink="/"
+                  (click)="cerrarSesion()">
+                  <i class="bi bi-box-arrow-right me-2"></i>
+                  Cerrar sesión
+                </a>
+              </li>
+            </ul>
+          </li>
+
+        } @else {
+
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/login"
+              routerLinkActive="active">
+              Iniciar sesión
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/registro"
+              routerLinkActive="active">
+              Registrarse
+            </a>
+          </li>
+        }
         
-        <li class="nav-item">
-          <a
-            class="nav-link"
-            routerLink="/registro"
-            routerLinkActive="active">
-            Registrarse
-          </a>
-        </li>
-
       </ul>
     </div>
   </div>

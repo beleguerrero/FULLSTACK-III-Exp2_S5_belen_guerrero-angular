@@ -1,7 +1,9 @@
+const production = false;
+
 export const environment = {
-  production: false,
+  production,
 
-  apiUsuarios: '/api',
+  apiUsuarios: production ? '/api' : 'http://localhost:8081/api',
 
-  apiForo: '/api/mi-foro'
+  apiForo: production ? '/api/mi-foro' : 'http://localhost:8082/api/mi-foro'
 };

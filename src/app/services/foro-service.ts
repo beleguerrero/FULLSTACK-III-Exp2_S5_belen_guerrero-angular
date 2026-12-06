@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ForoModel } from '../models/foro.model';
+import { CategoriaModel, ForoModel } from '../models/foro.model';
 import { environment } from '../../environments/environment';
 import { ComentarioModel } from '../models/comentario.model';
 
@@ -83,6 +83,22 @@ export class ForoService {
 
   deleteComentario(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/comentarios/${id}`);
+  }
+
+
+
+  // 
+  // 
+  // 
+
+
+
+  getCategorias(): Observable<CategoriaModel[]> {
+    return this.http.get<CategoriaModel[]>(`${this.apiUrl}/categorias`);
+  }
+
+  getCategoriaById(id: number): Observable<CategoriaModel> {
+    return this.http.get<CategoriaModel>(`${this.apiUrl}/categorias/${id}`);
   }
 
 }

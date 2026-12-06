@@ -17,11 +17,20 @@ import { Footer } from '../../components/footer/footer';
 import { ForoModel } from '../../models/foro.model';
 import { ComentarioModel } from '../../models/comentario.model';
 import { ForoService } from '../../services/foro-service';
+import { AuthService } from '../../services/auth-service';
+import { MdlNuevoForo } from '../../components/mdl-nuevo-foro/mdl-nuevo-foro';
 
 @Component({
   selector: 'app-detalle',
   standalone: true,
-  imports: [RouterLink, DatePipe, FormsModule, Navbar, Footer],
+  imports: [
+    RouterLink,
+    DatePipe, 
+    FormsModule, 
+    Navbar, 
+    Footer,
+    MdlNuevoForo
+  ],
   templateUrl: './detalle.html',
   styleUrl: './detalle.css',
 })
@@ -38,6 +47,11 @@ export class Detalle implements OnInit {
 
   cargando = signal(true);
   cargandoComentarios = signal(true);
+  foroParaEditar: ForoModel | null = null;
+
+  constructor(
+    public authService: AuthService
+  ) {}
 
   // Comentarios raíz con sus respuestas anidadas (derivado de `comentarios`)
   comentariosPrincipales = computed<ComentarioModel[]>(() => {
@@ -131,5 +145,21 @@ export class Detalle implements OnInit {
         console.error('Error al publicar comentario:', err);
       }
     });
+  }
+
+
+  prepararEdicion(foro: ForoModel): void {
+    this.foroParaEditar = foro;
+  }
+
+
+  puedeEditarForo(usuarioCreador: string): boolean {
+    if (!this.authService.estaAutenticado()) {
+      return false;
+    }
+
+    const esAdmin = this.authService.esAdmin();
+    const usuarioActual = this.authService.obtenerUsuario();
+    return esAdmin || usuarioActual === usuarioCreador;
   }
 }

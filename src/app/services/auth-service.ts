@@ -15,9 +15,6 @@ export class AuthService {
 
   private tokenKey = 'foro_token';
 
-  // private autenticated = signal<boolean>(!!localStorage.getItem('token'));
-  // isAutenticated = this.autenticated.asReadonly();
-
 
   constructor(
     private http: HttpClient,
@@ -77,7 +74,7 @@ export class AuthService {
       const payload = JSON.parse(atob(token.split('.')[1]));
       if (!payload.exp || Date.now() >= payload.exp * 1000) {
         if (isPlatformBrowser(this.platformId)) {
-          localStorage.removeItem('token');
+          localStorage.removeItem(this.tokenKey);
         }
         return false;
       }

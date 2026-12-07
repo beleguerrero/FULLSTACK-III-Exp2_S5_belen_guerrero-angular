@@ -15,7 +15,7 @@ jobs:
       contents: read
       id-token: write # Required for secretless (OIDC) SonarQube authentication
     env:
-      LCOV_REPORT: coverage/pet-app-angular21/lcov.info
+      LCOV_REPORT: coverage/mi_foro_angular/lcov.info
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -36,11 +36,14 @@ jobs:
       - name: Verify coverage report exists
         shell: bash
         run: |
+          echo "Archivos LCOV encontrados:"
+          find . -type f -name 'lcov.info' -print
+
           if [[ ! -f "$LCOV_REPORT" ]]; then
-            echo "::error::Coverage report not found at $LCOV_REPORT. Generated files:"
-            find coverage -name 'lcov.info' -print || true
+            echo "::error::Coverage report not found at $LCOV_REPORT"
             exit 1
           fi
+          echo "Coverage report encontrado correctamente."
 
       - name: Cache SonarQube packages
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
